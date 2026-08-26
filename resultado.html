@@ -312,7 +312,7 @@
         <span class="eixo-nome">Documentação</span>
         <span class="eixo-valor" id="valor-doc">0%</span>
       </div>
-      <p class="eixo-legenda">Os papéis sem os quais não pode anunciar.</p>
+      <p class="eixo-legenda">Os documentos sem os quais não pode anunciar.</p>
       <div class="eixo-fundo"><div class="eixo-barra" id="barra-doc"></div></div>
     </div>
 
@@ -321,7 +321,7 @@
         <span class="eixo-nome">Acordo e Titularidade</span>
         <span class="eixo-valor" id="valor-acordo">0%</span>
       </div>
-      <p class="eixo-legenda">Quem tem de dizer sim antes da escritura.</p>
+      <p class="eixo-legenda">Quem tem de dizer sim antes de anunciar.</p>
       <div class="eixo-fundo"><div class="eixo-barra" id="barra-acordo"></div></div>
     </div>
 
@@ -366,8 +366,8 @@
 </div>
 
 <script>
-  var WHATSAPP_NUMERO = '351915280991';
-  var TELEFONE = '+351915280991';
+  var WHATSAPP_NUMERO = '351966042060';
+  var TELEFONE = '+351966042060';
   var MARCA = 'Viver Nas Ondas';
 
   var dados = null;
@@ -405,9 +405,9 @@
     });
 
     var documentosBase = [
-      { nome: 'Caderneta predial', onde: 'Pede se online, no Portal das Finanças.', bloqueia: false },
-      { nome: 'Certidão permanente do registo', onde: 'Pede se online, no site do Registo Predial.', bloqueia: false },
-      { nome: 'Licença de utilização', onde: 'Pede se na câmara municipal da área do imóvel.', bloqueia: false },
+      { nome: 'Caderneta predial', onde: 'Pede-se online, no Portal das Finanças.', bloqueia: false },
+      { nome: 'Certidão permanente do registo', onde: 'Pede-se online, no site do Registo Predial.', bloqueia: false },
+      { nome: 'Licença de utilização', onde: 'Pede-se na câmara municipal da área do imóvel.', bloqueia: false },
       { nome: 'Certificado energético', onde: 'Emitido por um perito qualificado pela ADENE.', bloqueia: true }
     ];
     var nomesQueTem = A.documentos.indexOf('Nenhum destes / não sei') > -1 ? [] : A.documentos;
@@ -458,7 +458,7 @@
     if(A.acordo === 'Ainda não há acordo entre todos' || A.acordo === 'Não sei / ainda não falámos'){
       proximosPassos.push('Fale com os restantes proprietários e confirme o acordo antes de mostrar a casa a interessados.');
     }
-    if(A.mercado === 'Sim, com agência em exclusivo'){
+    if(A.mercado === 'Sim, com agência em regime de exclusividade'){
       proximosPassos.push('Verifique a data de fim do contrato de exclusividade antes de avançar com outra opção.');
     }
     proximosPassos.push('Marque a avaliação profissional gratuita. Sem ela, não há um preço certo para o seu imóvel.');

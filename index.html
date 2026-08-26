@@ -427,7 +427,7 @@
     <div class="hero-foto-zona">
       <img class="hero-foto" alt="Casa junto ao mar, representativa de um imóvel vendido pela Viver Nas Ondas" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=900&q=85">
       <div class="estatistica">
-        <strong>É a preparação que decide o tempo de venda</strong>
+        <strong>É a preparação e a estratégia que decidem o tempo de venda.</strong>
         Não o preço que colocou no anúncio.
       </div>
     </div>
@@ -442,7 +442,7 @@
         A sua casa está pronta para ser vendida?
         <em>Ou vai ficar meses parada no mercado?</em>
       </h1>
-      <p>Duas casas iguais, na mesma rua: uma é vendida em seis semanas, a outra fica oito meses à espera. A diferença raramente é o imóvel, é um documento em falta ou um processo mal preparado. Descubra onde está a sua.</p>
+      <p>Duas casas iguais, na mesma rua: uma é vendida em seis semanas, a outra fica oito meses à espera. A diferença raramente é o imóvel, mas sim um documento em falta, uma estratégia mal definida ou um processo mal preparado. Descubra em que situação está a sua casa.</p>
       <button class="btn-primario" onclick="irParaQuiz()">Começar o diagnóstico →</button>
     </div>
   </div>
@@ -565,8 +565,8 @@
         <span class="rotulo" id="rotulo-mercado">Já está à venda?</span>
         <div class="lista-opcoes" role="group" aria-labelledby="rotulo-mercado">
           <button type="button" class="opcao" data-grupo="mercado" data-valor="Não, ainda não">Não, ainda não</button>
-          <button type="button" class="opcao" data-grupo="mercado" data-valor="Sim, com agência em exclusivo">Sim, com agência em exclusivo</button>
-          <button type="button" class="opcao" data-grupo="mercado" data-valor="Sim, com agência sem exclusivo">Sim, com agência sem exclusivo</button>
+          <button type="button" class="opcao" data-grupo="mercado" data-valor="Sim, com agência em regime de exclusividade">Sim, com agência em regime de exclusividade</button>
+          <button type="button" class="opcao" data-grupo="mercado" data-valor="Sim, com agência sem exclusividade">Sim, com agência sem exclusividade</button>
           <button type="button" class="opcao" data-grupo="mercado" data-valor="Sim, por minha conta">Sim, por minha conta</button>
         </div>
         <div class="erro-campo">Escolha uma opção para continuar.</div>
@@ -580,7 +580,7 @@
 
     <!-- PASSO 4 -->
     <div class="passo" data-passo="4">
-      <h2>Onde lhe enviamos o diagnóstico</h2>
+      <h2>Para onde lhe enviamos o diagnóstico</h2>
       <p class="passo-nota">Os seus dados servem só para lhe mostrarmos o resultado e, se pedir, entrarmos em contacto.</p>
 
       <div class="campo" id="campo-nome">
@@ -643,7 +643,7 @@
   var MARCA = 'Viver Nas Ondas';
   var CHAVE_UNICA = 'diag_vivernasondas';
   var WEBHOOK_URL = '';
-  var WHATSAPP_NUMERO = '351915280991';
+  var WHATSAPP_NUMERO = '351966042060';
 
   var A = {
     tipo: '', tipologia: '', localizacao: '',
@@ -842,8 +842,8 @@
     else if(A.prazo === 'Estou só a explorar a ideia') prontidaoPontos -= 15;
 
     if(A.mercado === 'Não, ainda não') prontidaoPontos += 5;
-    else if(A.mercado === 'Sim, com agência sem exclusivo') prontidaoPontos -= 5;
-    else if(A.mercado === 'Sim, com agência em exclusivo') prontidaoPontos -= 30;
+    else if(A.mercado === 'Sim, com agência sem exclusividade') prontidaoPontos -= 5;
+    else if(A.mercado === 'Sim, com agência em regime de exclusividade') prontidaoPontos -= 30;
 
     if(A.avaliacao === 'Sim, quero marcar') prontidaoPontos += 5;
     prontidaoPontos = Math.max(0, Math.min(100, prontidaoPontos));
@@ -861,7 +861,7 @@
     if(falta('Certificado energético')) travoes.push({ titulo: 'Falta o certificado energético', texto: 'É obrigatório por lei para anunciar o imóvel.' });
     if(A.acordo === 'Ainda não há acordo entre todos') travoes.push({ titulo: 'Não há acordo entre proprietários', texto: 'A escritura precisa da assinatura de todos.' });
     if(A.acordo === 'Não sei / ainda não falámos') travoes.push({ titulo: 'Ainda não sabe se há acordo', texto: 'Fale com os coproprietários antes de anunciar. Descobrir a meio do processo pode travar o negócio.' });
-    if(A.mercado === 'Sim, com agência em exclusivo') travoes.push({ titulo: 'Tem um contrato de exclusividade ativo', texto: 'Só pode mudar de agência no fim do contrato atual.' });
+    if(A.mercado === 'Sim, com agência em regime de exclusividade') travoes.push({ titulo: 'Tem um contrato de exclusividade ativo', texto: 'Só pode mudar de agência no fim do contrato atual.' });
     if(A.motivo === 'Recebi uma herança') travoes.push({ titulo: 'Imóvel em processo de herança', texto: 'A partilha e a habilitação de herdeiros têm de estar concluídas antes da escritura.' });
     if(faltamDocs.length >= 3) travoes.push({ titulo: 'Faltam três ou mais documentos', texto: 'Reunir tudo costuma levar semanas. Vale a pena começar já.' });
     travoes = travoes.slice(0, 3);
