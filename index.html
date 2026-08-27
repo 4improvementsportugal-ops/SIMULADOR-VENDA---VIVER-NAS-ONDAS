@@ -74,6 +74,16 @@
     letter-spacing: -0.01em;
   }
   .marca span{ color: var(--principal); }
+  .logo-topo{
+    width: min(240px, 42vw);
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin-left: auto;
+  }
+  @media(max-width: 520px){
+    .logo-topo{ width: min(190px, 48vw); }
+  }
 
   /* ===== HERO ===== */
   .hero{
@@ -420,6 +430,7 @@
 
 <header class="topo">
   <div class="marca">Viver Nas <span>Ondas</span></div>
+  <img class="logo-topo" src="Logo_Horizontal-01.png" alt="Viver Nas Ondas Imobiliária">
 </header>
 
 <section class="hero">
